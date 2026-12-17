@@ -1,4 +1,4 @@
-from pydantic import BaseModel,ValidationError
+from pydantic import BaseModel,ValidationError,AliasChoices,Field
 import json
 from datetime import datetime
 
@@ -9,8 +9,8 @@ class user_info(BaseModel):
     
 
 class PlayEvent(BaseModel):
-    ts: datetime | None = None
-    ms_played: int
+    ts: datetime | None = Field(default=None,validation_alias=AliasChoices("endTime", "ts", "timestamp"))
+    ms_played: int = Field(validation_alias=AliasChoices("msPlayed", "ms_played"))
     ip_addr_decrypted: str | None = None
     user_agent_decrypted: str | None = None
     master_metadata_track_name: str | None = None
@@ -20,12 +20,12 @@ class PlayEvent(BaseModel):
     episode_name: str | None = None
     episode_show_name: str | None = None
     spotify_episode_uri: str | None = None
-    reason_start: str
-    reason_end: str
-    shuffle: bool
-    skipped: bool
-    offline: bool
-    offline_timestamp: int |str | None
+    reason_start: str = None
+    reason_end: str = None
+    shuffle: bool = False
+    skipped: bool = False
+    offline: bool = False
+    offline_timestamp: int |str | None = None
     incognito_mode: bool=False
 
 
